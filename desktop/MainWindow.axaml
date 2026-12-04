@@ -1,0 +1,205 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="gimmewifi.MainWindow"
+        Title="gimmewifi"
+        Width="420"
+        Height="700"
+        MinWidth="360"
+        MinHeight="560"
+        Background="#000000"
+        Foreground="#F5F5F5">
+    <Grid RowDefinitions="*,Auto">
+        <!-- Main Content Area -->
+        <Grid Grid.Row="0">
+            <!-- HOME TAB -->
+            <Grid x:Name="HomeTab" IsVisible="True">
+                <Button x:Name="SettingsGearBtn"
+                        Content="⚙"
+                        FontSize="18"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="14"
+                        Padding="10,6"
+                        Background="Transparent"
+                        Foreground="#8A8A8A"
+                        BorderThickness="0"
+                        Click="OnOpenSettingsClick" />
+
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="240" Height="240">
+                    <Ellipse x:Name="PulseRing"
+                             Width="216"
+                             Height="216"
+                             Stroke="#22C55E"
+                             StrokeThickness="2"
+                             Opacity="0"
+                             IsHitTestVisible="False" />
+                    <Button x:Name="MainCircleBtn"
+                            Width="216"
+                            Height="216"
+                            CornerRadius="108"
+                            Background="#0A0A0A"
+                            BorderBrush="#22C55E"
+                            BorderThickness="2"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="OnMainCircleClick">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+                            <TextBlock x:Name="MainBtnTitle"
+                                       Text="CONNECT"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#22C55E"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock x:Name="MainBtnSub"
+                                       Text=""
+                                       FontSize="11"
+                                       FontFamily="Monospace"
+                                       Foreground="#8A8A8A"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+
+            <!-- ACCOUNTS TAB -->
+            <Grid x:Name="AccountsTab" IsVisible="False" RowDefinitions="Auto,*" Margin="18">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+                    <TextBlock Text="Accounts" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Grid.Column="1"
+                            Content="+ Add"
+                            Background="#22C55E"
+                            Foreground="#000000"
+                            FontWeight="SemiBold"
+                            Padding="14,8"
+                            Click="OnShowAddAccountClick" />
+                </Grid>
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel x:Name="AccountsListPanel" Spacing="10" />
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ACTIVITY TAB -->
+            <Grid x:Name="ActivityTab" IsVisible="False" RowDefinitions="Auto,*" Margin="18">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+                    <TextBlock Text="Activity" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Grid.Column="1"
+                            Content="Clear"
+                            Background="Transparent"
+                            BorderBrush="#1F1F1F"
+                            BorderThickness="1"
+                            Foreground="#F5F5F5"
+                            Padding="12,6"
+                            Click="OnClearActivityClick" />
+                </Grid>
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel x:Name="ActivityListPanel" Spacing="8" />
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ADD ACCOUNT OVERLAY -->
+            <Border x:Name="AddAccountOverlay" IsVisible="False" Background="#E6000000" Padding="24">
+                <Border Background="#000000" BorderBrush="#1F1F1F" BorderThickness="1" VerticalAlignment="Center" Padding="18">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Add Account" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="X" Background="Transparent" BorderBrush="#1F1F1F" BorderThickness="1" Click="OnCancelAddAccountClick" />
+                        </Grid>
+                        <TextBox x:Name="UsernameInput" Watermark="Username" Background="#0A0A0A" BorderBrush="#1F1F1F" Foreground="#F5F5F5" Padding="10" />
+                        <TextBox x:Name="PasswordInput" Watermark="Password" PasswordChar="•" Background="#0A0A0A" BorderBrush="#1F1F1F" Foreground="#F5F5F5" Padding="10" />
+                        <Button Content="Save"
+                                Background="#22C55E"
+                                Foreground="#000000"
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Right"
+                                Padding="18,8"
+                                Click="OnSaveAccountClick" />
+                    </StackPanel>
+                </Border>
+            </Border>
+
+            <!-- SETTINGS OVERLAY -->
+            <Border x:Name="SettingsOverlay" IsVisible="False" Background="#000000" Padding="18">
+                <ScrollViewer>
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Settings" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="X" Background="Transparent" BorderBrush="#1F1F1F" BorderThickness="1" Click="OnCloseSettingsClick" />
+                        </Grid>
+
+                        <TextBlock Text="AUTOMATION" FontSize="11" FontWeight="SemiBold" Foreground="#8A8A8A" />
+                        <Border Background="#0A0A0A" BorderBrush="#1F1F1F" BorderThickness="1" Padding="14">
+                            <StackPanel Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Auto-Login" FontWeight="Medium" />
+                                        <TextBlock Text="Sign in automatically when captive portal appears" FontSize="11" Foreground="#8A8A8A" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="AutoLoginSwitch" Grid.Column="1" OnContent="" OffContent="" IsCheckedChanged="OnSettingsChanged" />
+                                </Grid>
+                                <Border Height="1" Background="#1F1F1F" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Start on Boot" FontWeight="Medium" />
+                                        <TextBlock Text="Run silently in background on login" FontSize="11" Foreground="#8A8A8A" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="StartOnBootSwitch" Grid.Column="1" OnContent="" OffContent="" IsCheckedChanged="OnSettingsChanged" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="NOTIFICATIONS" FontSize="11" FontWeight="SemiBold" Foreground="#8A8A8A" />
+                        <Border Background="#0A0A0A" BorderBrush="#1F1F1F" BorderThickness="1" Padding="14">
+                            <StackPanel Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Connected" VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="NotifyConnectedSwitch" Grid.Column="1" OnContent="" OffContent="" IsCheckedChanged="OnSettingsChanged" />
+                                </Grid>
+                                <Border Height="1" Background="#1F1F1F" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Failed" VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="NotifyFailedSwitch" Grid.Column="1" OnContent="" OffContent="" IsCheckedChanged="OnSettingsChanged" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="CREATOR" FontSize="11" FontWeight="SemiBold" Foreground="#8A8A8A" />
+                        <Border Background="#0A0A0A" BorderBrush="#1F1F1F" BorderThickness="1">
+                            <StackPanel>
+                                <Button Background="Transparent" BorderThickness="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14" Click="OnGitHubClick">
+                                    <StackPanel>
+                                        <TextBlock Text="GitHub" FontWeight="Medium" Foreground="#F5F5F5" />
+                                        <TextBlock Text="https://github.com/sagarhutagi" FontSize="12" Foreground="#22C55E" />
+                                    </StackPanel>
+                                </Button>
+                                <Border Height="1" Background="#1F1F1F" />
+                                <Button Background="Transparent" BorderThickness="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14" Click="OnLinkedInClick">
+                                    <StackPanel>
+                                        <TextBlock Text="LinkedIn" FontWeight="Medium" Foreground="#F5F5F5" />
+                                        <TextBlock Text="https://www.linkedin.com/in/sagarhutagi/" FontSize="12" Foreground="#22C55E" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="ABOUT" FontSize="11" FontWeight="SemiBold" Foreground="#8A8A8A" />
+                        <Border Background="#0A0A0A" BorderBrush="#1F1F1F" BorderThickness="1" Padding="14">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="gimmewifi v1.0.0" FontWeight="Medium" />
+                                <TextBlock Text="PES University • rr.pes.edu:8090" FontSize="12" Foreground="#8A8A8A" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- BOTTOM NAVIGATION -->
+        <Border Grid.Row="1" BorderBrush="#1F1F1F" BorderThickness="0,1,0,0" Background="#000000">
+            <Grid ColumnDefinitions="*,*,*">
+                <Button x:Name="NavHomeBtn" Content="HOME" Grid.Column="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,14" Background="Transparent" Foreground="#22C55E" FontWeight="SemiBold" FontSize="12" Click="OnNavHomeClick" />
+                <Button x:Name="NavAccountsBtn" Content="ACCOUNTS" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,14" Background="Transparent" Foreground="#8A8A8A" FontWeight="SemiBold" FontSize="12" Click="OnNavAccountsClick" />
+                <Button x:Name="NavActivityBtn" Content="ACTIVITY" Grid.Column="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,14" Background="Transparent" Foreground="#8A8A8A" FontWeight="SemiBold" FontSize="12" Click="OnNavActivityClick" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -14,5 +14,7 @@ captures/
 *.aab
 *.exe
 desktop/dist/
+desktop/bin/
+desktop/obj/
 __pycache__/
 *.pyc
