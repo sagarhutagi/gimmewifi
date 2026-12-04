@@ -42,14 +42,11 @@ Get the build for your device from [Releases](https://github.com/sagarhutagi/gim
 ## Building from Source
 
 - **Android**: `./gradlew assembleDebug`
-- **Desktop (all platforms)**:
+- **Desktop (Windows & Linux — .NET 10 / Avalonia)**:
   ```bash
   cd desktop
-  CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/gimmewifi-linux-amd64 .
-  CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/gimmewifi-linux-arm64 .
-  CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w -H windowsgui" -o dist/gimmewifi-windows-amd64.exe .
-  CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -trimpath -ldflags="-s -w -H windowsgui" -o dist/gimmewifi-windows-arm64.exe .
-  CGO_ENABLED=0 GOOS=windows GOARCH=386 go build -trimpath -ldflags="-s -w -H windowsgui" -o dist/gimmewifi-windows-386.exe .
+  dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/linux-x64
+  dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/win-x64
   ```
 
 ## Creator
