@@ -1,58 +1,33 @@
-# CampusConnect
+# gimmewifi
 
-**CampusConnect** is a native Android application (Kotlin, Jetpack Compose, Material 3, Hilt, Room, DataStore, WorkManager) that automates captive portal authentication across multiple campus Wi-Fi SSIDs sharing a single portal configuration.
+**gimmewifi** is a minimal Android app that automatically signs you into PES University Wi-Fi captive portals (`rr.pes.edu:8090`) across campus and hostel networks.
 
-## Core Architecture
+## Features
 
-```
-One College Profile ──▶ Multiple Wi-Fi SSIDs ──▶ One Shared Captive Portal ──▶ Multiple Student Accounts
-```
+- **Automatic Sign-In**: Detects when your Wi-Fi requires captive portal login and signs in automatically without needing Location permission.
+- **One-Tap Connect / Disconnect**: Minimal black-and-green Home screen with a single circular **CONNECT** / **DISCONNECT** button.
+- **Multiple Accounts**: Save multiple accounts in the **Accounts** tab. If one account fails or hits a login limit, **gimmewifi** automatically tries the next enabled account.
+- **Encrypted Storage**: Passwords are encrypted locally using Android Keystore (AES-256-GCM) and never leave your device except to sign into the campus portal.
+- **Activity Log**: Keeps the latest 100 connection and sign-in events.
+- **Optional Biometric Lock**: Enable fingerprint, face, or PIN lock from **Settings** (off by default).
+- **Restart Ready**: Automatically resumes network monitoring after a device reboot.
 
-- **UI Layer**: Jetpack Compose + Material 3 (dark-mode-first with light/system support), 5-tab navigation (`Home`, `Networks`, `Accounts`, `Activity`, `Settings`).
-- **Domain Layer**: `SsidMatcher`, `AccountSelectionEngine` (`DEFAULT`, `SMART_FALLBACK`, `MANUAL`), `RetryPolicyEvaluator`, `ExportDiagnosticsUseCase`.
-- **Network & Auth Engine**: `AndroidCaptivePortalDetector` (`ConnectivityManager` + `WifiSsidResolver`), `HttpConnectivityVerifier` (`Network.openConnection` 204 probe), `DefaultPortalDiscoveryService`, `PortalUrlValidator`, `WebViewPortalAuthStrategy`, `HttpFormPostAuthStrategy`, `AuthenticationManager` state machine, and `SessionMonitor`.
-- **Security**: Android Keystore AES-256-GCM encryption (`KeystoreCryptoManager`) with sanitized activity logging (`LogSanitizer`).
+## Download & Setup
 
-## Setup & Configuration
+1. Download the latest APK (`gimmewifi-v1.0.0.apk`) from the [Releases](https://github.com/sagarhutagi/gimmewifi/releases) page and install it (Android 10+).
+2. Open **gimmewifi** and allow notifications if prompted.
+3. Go to the **Accounts** tab, tap **Add**, and enter your Wi-Fi username and password.
+4. Connect to campus Wi-Fi — **gimmewifi** handles the login automatically, or you can tap **CONNECT** / **DISCONNECT** anytime on **Home**.
 
-1. Open the **Networks** tab and create a **College Profile** (e.g., your university name).
-2. Add your campus Wi-Fi **SSIDs** manually or tap **Add SSID** when connected.
-3. Configure the **Shared Captive Portal** once (Portal URL, auth mode `WEBVIEW_AUTO` or `HTTP_POST`, field identifiers, optional redirect hosts).
-4. Open the **Accounts** tab and add one or more student accounts (stored encrypted via Android Keystore).
-5. Grant **Location** permission (and optionally **Notifications**) on the Home dashboard so Android exposes the connected Wi-Fi SSID.
+> **Note (MIUI / HyperOS / ColorOS)**: If background auto-connect is restricted by your phone's battery saver, set **gimmewifi** battery optimization to **No restrictions** in Android App Info.
 
-## Building the APK & Running Tests
-
-Requirements: JDK 17, Android SDK Platform 34 & Build-Tools 34.0.0 (`local.properties` pointing to your SDK).
+## Building from Source
 
 ```bash
-# Run unit & integration tests
-./gradlew testDebugUnitTest
-
-# Run Android Lint
-./gradlew lintDebug
-
-# Build debug APK
 ./gradlew assembleDebug
-
-# Install on connected device
-adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Testing with the Local Mock Captive Portal
+## Creator
 
-No real campus Wi-Fi is required to test CampusConnect:
-
-```bash
-# 1. Start the standalone mock portal server
-python3 tools/mock-portal/mock_portal_server.py --port 8080 --username student1 --password campuspass
-
-# 2. Forward device/emulator port 8080 to host
-adb reverse tcp:8080 tcp:8080
-```
-
-In CampusConnect:
-- Set **Portal URL** to `http://127.0.0.1:8080/login` (enable *Allow HTTP portal*).
-- Set **Connectivity Probe URL** in Settings to `http://127.0.0.1:8080/generate_204`.
-
-See [PERMISSIONS_AND_SECURITY.md](docs/PERMISSIONS_AND_SECURITY.md) and [PLATFORM_LIMITATIONS.md](docs/PLATFORM_LIMITATIONS.md) for details.
+- GitHub: [github.com/sagarhutagi](https://github.com/sagarhutagi)
+- LinkedIn: [linkedin.com/in/sagarhutagi](https://www.linkedin.com/in/sagarhutagi/)
