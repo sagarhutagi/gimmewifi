@@ -12,5 +12,7 @@ captures/
 *.keystore
 *.apk
 *.aab
+*.exe
+desktop/dist/
 __pycache__/
 *.pyc
